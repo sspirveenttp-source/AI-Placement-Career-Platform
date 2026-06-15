@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerForge | Professional Placement & Career Guidance Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- ChartJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Canvas for constellation particle network -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <h1 class="login-logo"><i class="fa-solid fa-graduation-cap"></i> CareerForge</h1>
+        <p class="login-subtitle">Professional Placement & Career Guidance Portal</p>
+      </div>
+
+      <div class="login-error" id="login-error-msg">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="error-text">Invalid credentials</span>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <div class="input-wrapper">
+            <input type="text" id="username" class="form-input" placeholder="Enter username" required autocomplete="off">
+            <i class="fa-solid fa-user input-icon"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" class="form-input" placeholder="Enter password" required>
+            <i class="fa-solid fa-lock input-icon"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">
+          Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD APPLICATION CONTAINER ==================== -->
+  <div id="app-container">
+    <div class="app-wrapper">
+      
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <i class="fa-solid fa-graduation-cap fa-lg text-accent"></i>
+          <span class="sidebar-logo">CareerForge</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li class="sidebar-menu-header">Overview</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link active" data-tab="tab-overview">
+              <i class="fa-solid fa-chart-pie"></i> Overview
+            </a>
+          </li>
+
+          <li class="sidebar-menu-header">Core Features</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-resume-analyzer">
+              <i class="fa-solid fa-file-invoice"></i> Resume Analyzer 2.0
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-roadmap-generator">
+              <i class="fa-solid fa-route"></i> Career Roadmap Gen
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-skill-gap">
+              <i class="fa-solid fa-chart-bar"></i> Skill Gap Analysis
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-mock-interview">
+              <i class="fa-solid fa-user-tie"></i> Mock Interview System
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-voice-practice">
+              <i class="fa-solid fa-microphone"></i> Voice Interview Practice
+            </a>
+          </li>
+
+          <li class="sidebar-menu-header">Assessments & Prep</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-coding-contest">
+              <i class="fa-solid fa-code"></i> Coding Platform
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-aptitude-gen">
+              <i class="fa-solid fa-brain"></i> Aptitude Assessment
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-company-prep">
+              <i class="fa-solid fa-building"></i> Company Specific Prep
+            </a>
+          </li>
+
+          <li class="sidebar-menu-header">Analytics & Predictors</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-placement-prediction">
+              <i class="fa-solid fa-chart-line"></i> Placement Predictor
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-analytics-dashboard">
+              <i class="fa-solid fa-chart-column"></i> Performance Analytics
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-profile-analyzer">
+              <i class="fa-solid fa-id-card"></i> Profile Brand Analyzer
+            </a>
+          </li>
+
+          <li class="sidebar-menu-header">Recommendations</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-job-recommendation">
+              <i class="fa-solid fa-briefcase"></i> Job Recommendations
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-eligibility-checker">
+              <i class="fa-solid fa-clipboard-check"></i> Eligibility Checker
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-project-recommendation">
+              <i class="fa-solid fa-lightbulb"></i> Project Recommender
+            </a>
+          </li>
+
+          <li class="sidebar-menu-header">Guidance</li>
+          <li class="sidebar-item">
+            <a class="sidebar-link" data-tab="tab-career-chatbot">
+              <i class="fa-solid fa-comments"></i> Career Mentor Chatbot
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="user-avatar" id="avatar-letters">PS</div>
+            <div class="user-info">
+              <span class="user-name" id="user-display-name">Pirveen S S</span>
+              <span class="user-role">Premium Student Tier</span>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn btn-secondary btn-sm" style="padding: 8px 12px; font-size: 0.85rem;">
+            <i class="fa-solid fa-power-off"></i> Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="main-header">
+          <div class="page-title-container">
+            <i class="fa-solid fa-circle-nodes text-accent" id="title-icon"></i>
+            <h2 class="page-title" id="page-display-title">Dashboard Overview</h2>
+          </div>
+          <div class="header-actions">
+            <span class="badge badge-cyan" id="date-badge">June 15, 2026</span>
+            <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.8rem;">PS</div>
+          </div>
+        </header>
+
+        <!-- ==================== TAB: OVERVIEW ==================== -->
+        <section id="tab-overview" class="content-pane active">
+          <div class="glass-card mb-20">
+            <h2 class="text-accent" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; margin-bottom: 8px;">
+              Welcome back, Pirveen S S!
+            </h2>
+            <p style="color: var(--text-secondary);">
+              Your AI-driven career path matches Google at <strong class="text-accent">87% Placement Probability</strong>. Follow your custom modules below to optimize your skills.
+            </p>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="glass-card" onclick="switchTab('tab-mock-interview')" style="cursor: pointer;">
+              <div class="card-title"><i class="fa-solid fa-microphone"></i> AI Mock Interview</div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">Practice technical interviews with automated voice recognition, filler word counting, and instant speech feedback.</p>
+              <span class="badge badge-cyan">Highly Recommended</span>
+            </div>
+            <div class="glass-card" onclick="switchTab('tab-placement-prediction')" style="cursor: pointer;">
+              <div class="card-title"><i class="fa-solid fa-calculator"></i> Placement Predictor</div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">Run regression simulators using CGPA, Coding Scores, Aptitude, and Communication ratings to predict placement success.</p>
+              <span class="badge badge-success">ML Model Active</span>
+            </div>
+            <div class="glass-card" onclick="switchTab('tab-roadmap-generator')" style="cursor: pointer;">
+              <div class="card-title"><i class="fa-solid fa-route"></i> Career Roadmap</div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">Generate a step-by-step preparation timeline mapped from your current year/department to your dream companies.</p>
+              <span class="badge badge-warning">Custom Route Ready</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title"><i class="fa-solid fa-chart-column"></i> Analytics Preview</div>
+            <div style="height: 250px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.1); border-radius: 12px; border: 1px solid var(--card-border);">
+              <canvas id="overview-chart-canvas" style="max-height: 230px;"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 1. AI RESUME ANALYZER ==================== -->
+        <section id="tab-resume-analyzer" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-file-arrow-up"></i> Upload Resume</div>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Upload your resume (.pdf, .docx, .txt) to perform automated ATS checks, formatting, and keyword verification.</p>
+              
+              <div class="drop-zone" id="resume-drop-zone">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <p>Drag & Drop your resume here, or click to browse</p>
+                <input type="file" id="resume-file-input" style="display: none;">
+              </div>
+              <div id="file-upload-status" class="mt-10" style="font-size: 0.85rem; color: var(--success); display: none;">
+                <i class="fa-solid fa-check-circle"></i> File loaded. Click "Analyze" to run AI inspection.
+              </div>
+              <button class="btn mt-20" id="analyze-resume-btn">Analyze Resume <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+
+              <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 24px 0;">
+
+              <div class="card-title"><i class="fa-solid fa-pen-nib"></i> Quick AI Resume Builder</div>
+              <div class="resume-builder-grid">
+                <div>
+                  <label class="form-label">Name</label>
+                  <input type="text" id="builder-name" class="form-input" value="Pirveen S S" style="padding: 10px 14px;">
+                </div>
+                <div>
+                  <label class="form-label">Email</label>
+                  <input type="text" id="builder-email" class="form-input" value="pirveen@student.com" style="padding: 10px 14px;">
+                </div>
+              </div>
+              <div class="mt-10">
+                <label class="form-label">Core Skills (Comma separated)</label>
+                <input type="text" id="builder-skills" class="form-input" value="React, Node.js, Python, CSS, Javascript" style="padding: 10px 14px;">
+              </div>
+              <button class="btn btn-secondary mt-20" id="build-resume-btn">Generate & Download ATS Resume</button>
+            </div>
+
+            <div class="glass-card" id="analysis-result-card" style="opacity: 0.6;">
+              <div class="card-title"><i class="fa-solid fa-circle-check"></i> Analysis Feedback</div>
+              
+              <div class="score-display">
+                <div class="score-circle" id="resume-score-circle">
+                  <span class="score-value" id="resume-score-value">72</span>
+                </div>
+                <div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: white;">ATS Score: Good</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem;" id="resume-ats-status">Missing critical keywords</p>
+                </div>
+              </div>
+
+              <div class="mb-20">
+                <h4 style="color: #ff4b2b; font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-triangle-exclamation"></i> Missing Skills Detected:</h4>
+                <ul id="resume-missing-skills" style="list-style: square; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>React Hooks</li>
+                  <li>Docker</li>
+                  <li>AWS Cloud Services</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-list-check"></i> Improvement Suggestions:</h4>
+                <ul id="resume-suggestions" style="list-style: decimal; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>Add custom projects section representing full-stack architectures.</li>
+                  <li>Include direct GitHub repositories links with active commit references.</li>
+                  <li>Quantify impact on your previous projects (e.g. "Improved processing speed by 35%").</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 2. AI CAREER ROADMAP GENERATOR ==================== -->
+        <section id="tab-roadmap-generator" class="content-pane">
+          <div class="glass-card mb-20">
+            <div class="card-title"><i class="fa-solid fa-sliders"></i> Input Parameters</div>
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label">Current Academic Year</label>
+                <select id="roadmap-year" class="form-input" style="padding: 12px 14px;">
+                  <option value="1">1st Year (Basics & Foundation)</option>
+                  <option value="2">2nd Year (Core Structures & Dev)</option>
+                  <option value="3" selected>3rd Year (Advanced Dev & Internships)</option>
+                  <option value="4">4th Year (Mock Rounds & Placements)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Department / Branch</label>
+                <select id="roadmap-dept" class="form-input" style="padding: 12px 14px;">
+                  <option value="CSE" selected>Computer Science & Engineering</option>
+                  <option value="IT">Information Technology</option>
+                  <option value="ECE">Electronics & Communication</option>
+                  <option value="AIDS">AI & Data Science</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label">Dream Target Company</label>
+                <select id="roadmap-company" class="form-input" style="padding: 12px 14px;">
+                  <option value="Google">Google (L4/L3 Swe Role)</option>
+                  <option value="Zoho">Zoho Corporation (Member Technical Staff)</option>
+                  <option value="TCS">Tata Consultancy Services (Digital/Ninja)</option>
+                  <option value="Infosys">Infosys (Power Programmer)</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <button class="btn" id="generate-roadmap-btn" style="height: 48px;">
+                  Generate Custom AI Roadmap <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" id="roadmap-results-card" style="display: none;">
+            <div class="card-title d-flex justify-between align-center">
+              <span><i class="fa-solid fa-map-marked-alt"></i> Tailored Roadmap: Goal - <span id="roadmap-goal-text">Google</span></span>
+              <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" id="print-roadmap-btn"><i class="fa-solid fa-print"></i> Export PDF</button>
+            </div>
+            
+            <div class="roadmap-timeline" id="roadmap-steps-container">
+              <!-- Dynamically populated steps -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 3. SMART SKILL GAP ANALYSIS ==================== -->
+        <section id="tab-skill-gap" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-tags"></i> Add Your Skills & Select Target Job</div>
+              
+              <div class="mb-20">
+                <label class="form-label">Select Target Role</label>
+                <select id="gap-target-role" class="form-input" style="padding: 12px 14px;">
+                  <option value="FullStack">Full Stack Web Developer (Node + React + Cloud)</option>
+                  <option value="DataScience">Data Scientist / AI Engineer (Python + Tensorflow + SQL)</option>
+                  <option value="DevOps">DevOps Systems Engineer (Docker + K8s + CI/CD + AWS)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label">Enter Your Current Skills (Check/uncheck to edit)</label>
+                <div id="skills-checkbox-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 0;">
+                  <!-- Dynamically rendered checklist -->
+                </div>
+              </div>
+
+              <button class="btn mt-20" id="run-skill-gap-btn">Compare Skills & Analyze Gap</button>
+            </div>
+
+            <div class="glass-card" id="gap-results-card" style="opacity: 0.6;">
+              <div class="card-title"><i class="fa-solid fa-bezier-curve"></i> Gap Assessment</div>
+              
+              <div class="score-display">
+                <div class="score-circle" id="gap-score-circle">
+                  <span class="score-value" id="gap-score-value">75%</span>
+                </div>
+                <div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: white;">Skill Match Index</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem;">Ready for interview screening</p>
+                </div>
+              </div>
+
+              <div class="mb-20">
+                <h4 style="color: #ff4b2b; font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-circle-minus"></i> Missing Required Skills:</h4>
+                <ul id="gap-missing-skills" style="list-style: square; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>Docker Containers</li>
+                  <li>Kubernetes Cluster</li>
+                  <li>CI/CD Deployment Pipelines</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-graduation-cap"></i> Recommended Learning Path:</h4>
+                <ol id="gap-learning-path" style="list-style: decimal; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>Docker Foundations (Learn virtualization, image builds)</li>
+                  <li>GitHub Actions & DevOps basics (CI/CD configurations)</li>
+                  <li>AWS Core Deployments (EC2, ECS container orchestrations)</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 4. AI MOCK INTERVIEW SYSTEM ==================== -->
+        <section id="tab-mock-interview" class="content-pane">
+          <div class="glass-card mb-20">
+            <div class="card-title"><i class="fa-solid fa-gear"></i> Set Up Interview Parameters</div>
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label">Choose Domain</label>
+                <select id="mock-domain" class="form-input" style="padding: 12px 14px;">
+                  <option value="Java">Java Backend Engineering</option>
+                  <option value="Python">Python Development & Algorithms</option>
+                  <option value="FullStack" selected>Full Stack Web Developer</option>
+                  <option value="DataScience">Data Science / ML Specialist</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <button class="btn" id="start-mock-btn">Start Mock Interview <i class="fa-solid fa-play"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" id="mock-session-card" style="display: none;">
+            <div class="card-title d-flex justify-between align-center">
+              <span><i class="fa-solid fa-microphone-lines"></i> Live Session</span>
+              <span class="badge badge-cyan" id="mock-question-counter">Question 1 of 3</span>
+            </div>
+
+            <div class="mb-20" style="background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px;">
+              <h4 style="color: var(--accent-cyan); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">AI Question:</h4>
+              <p id="mock-question-text" style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; line-height: 1.4; color: white;">Loading question...</p>
+            </div>
+
+            <div class="mb-20">
+              <label class="form-label">Your Response (Type your answer below)</label>
+              <textarea id="mock-answer-input" class="form-input" style="height: 120px; padding: 14px; width:100%; font-family: var(--font-body); resize: none;" placeholder="Explain your answer in detail..."></textarea>
+            </div>
+
+            <div class="d-flex justify-between align-center mt-20">
+              <button class="btn btn-secondary" id="skip-mock-q-btn">Skip Question</button>
+              <button class="btn" id="submit-mock-answer-btn">Submit Answer <i class="fa-solid fa-circle-check"></i></button>
+            </div>
+
+            <div id="mock-feedback-box" class="mt-20" style="display: none; border-top: 1px solid var(--card-border); padding-top: 20px;">
+              <div class="d-flex align-center gap-10 mb-10">
+                <span class="badge badge-success" id="mock-answer-score" style="font-size: 0.9rem;">Score: 8/10</span>
+                <h4 style="color: white; font-size: 0.95rem;">AI Evaluation & Tips:</h4>
+              </div>
+              <p id="mock-feedback-text" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;"></p>
+              <button class="btn btn-secondary mt-20" id="mock-next-q-btn">Proceed to Next Question <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 5. VOICE-BASED INTERVIEW PRACTICE ==================== -->
+        <section id="tab-voice-practice" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-microphone"></i> Voice Evaluation Engine</div>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+                Press <strong>"Start Recording"</strong> and explain: <strong style="color: white;">"What is a REST API and how does HTTP protocol handle state?"</strong>
+              </p>
+
+              <!-- Recording controls -->
+              <div class="d-flex gap-10 mb-20">
+                <button class="btn" id="voice-record-btn" style="background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); color: white;">
+                  <i class="fa-solid fa-microphone"></i> Start Recording
+                </button>
+                <button class="btn btn-secondary" id="voice-stop-btn" disabled>
+                  <i class="fa-solid fa-stop"></i> Stop
+                </button>
+              </div>
+
+              <!-- Animated Sound visualizer -->
+              <div class="interview-visualizer">
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+              </div>
+
+              <!-- Speech to Text Output Pane -->
+              <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px;">
+                <h4 class="form-label" style="font-size: 0.8rem;"><i class="fa-solid fa-text-width"></i> Transcript (Real-time Speech Recognition)</h4>
+                <p id="voice-transcript-output" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; font-style: italic; min-height: 50px;">
+                  Speech text will render here as you speak...
+                </p>
+              </div>
+            </div>
+
+            <!-- Voice Performance feedback -->
+            <div class="glass-card" id="voice-feedback-card" style="opacity: 0.6;">
+              <div class="card-title"><i class="fa-solid fa-chart-line"></i> Speech Analytics</div>
+              
+              <div class="analysis-details">
+                <li>
+                  <span>Communication Rating</span>
+                  <span class="badge badge-success" id="voice-comm-score">7.5 / 10</span>
+                </li>
+                <li>
+                  <span>Speaking Confidence</span>
+                  <span class="badge badge-cyan" id="voice-confidence-score">82%</span>
+                </li>
+                <li>
+                  <span>Filler Words Detected</span>
+                  <span class="badge badge-danger" id="voice-filler-score">7 Instances</span>
+                </li>
+              </div>
+
+              <div class="mt-20">
+                <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-quote-left"></i> Filler Words Logged:</h4>
+                <ul style="list-style: square; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>"Umm" (used 4 times)</li>
+                  <li>"Like" (used 3 times)</li>
+                </ul>
+              </div>
+
+              <div class="mt-20">
+                <h4 style="color: white; font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> Communication Improvement tips:</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                  Focus on pacing. Try to pause for 1 second instead of filling silence with "Umm". Speak with structured logic (e.g. state definition, name HTTP verbs, mention statelessness).
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 8. ONLINE COMPILER PLATFORM ==================== -->
+        <section id="tab-coding-contest" class="content-pane">
+          <div class="coding-platform-grid">
+            <!-- Left Workspace Configuration panel -->
+            <div class="glass-card" style="display: flex; flex-direction: column;">
+              <div class="card-title"><i class="fa-solid fa-square-terminal"></i> Compiler Settings</div>
+              <div style="flex-grow: 1;">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px;">
+                  Choose a template problem to load template scripts, or write any custom code in Python, Java, or JavaScript.
+                </p>
+                
+                <div class="mb-20">
+                  <label class="form-label">Select Code Template</label>
+                  <select id="compiler-template-selector" class="form-input" style="padding: 12px 14px;">
+                    <option value="custom" selected>Custom Script (Blank Canvas)</option>
+                    <option value="sum">Sum of Two Numbers</option>
+                    <option value="fibonacci">Fibonacci Series Generator</option>
+                    <option value="reverse">Reverse a String</option>
+                  </select>
+                </div>
+
+                <div id="compiler-problem-statement" style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                  <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 6px;" id="compiler-problem-title">Custom Script</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;" id="compiler-problem-desc">
+                    Write any program you want. Print statements and variables will be parsed and executed when you run code.
+                  </p>
+                </div>
+
+                <div class="mb-20">
+                  <label class="form-label">Custom Program Input (stdin)</label>
+                  <input type="text" id="compiler-custom-input" class="form-input" placeholder="e.g. 5, 10" style="padding: 10px 14px;">
+                </div>
+              </div>
+              <hr style="border:0; border-top:1px solid var(--card-border); margin: 20px 0;">
+              
+              <!-- Compiler performance logger -->
+              <h4 style="font-family: var(--font-display); font-size: 1rem; color: white; margin-bottom: 10px;"><i class="fa-solid fa-list-check"></i> Compiler Diagnostics</h4>
+              <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                <div>Environment Status: <span class="badge badge-success">Idle</span></div>
+                <div>Node/V8 engine: <span style="color: white; font-weight: 500;">Active</span></div>
+                <div>Execution speed avg: <span style="color: white; font-weight: 500;">14ms</span></div>
+              </div>
+            </div>
+
+            <!-- Right Compiler panel -->
+            <div class="code-editor-panel">
+              <div class="editor-header">
+                <div class="d-flex align-center gap-10">
+                  <span class="editor-lang"><i class="fa-solid fa-code"></i> Workspace</span>
+                  <select id="coding-lang-selector" style="background: #21262d; border: 1px solid #30363d; border-radius: 6px; color: white; padding: 4px 8px; font-size: 0.8rem; outline: none;">
+                    <option value="python" selected>Python 3</option>
+                    <option value="java">Java (JDK 17)</option>
+                    <option value="js">JavaScript (Node.js)</option>
+                  </select>
+                </div>
+                <div class="d-flex gap-10">
+                  <button class="btn btn-secondary" id="run-code-btn" style="padding: 6px 14px; font-size: 0.8rem; border-radius: 8px;">Run Code</button>
+                  <button class="btn" id="submit-code-btn" style="padding: 6px 14px; font-size: 0.8rem; border-radius: 8px;">Execute Tests</button>
+                </div>
+              </div>
+
+              <!-- Main Code Area -->
+              <textarea id="code-editor-textarea" class="code-textarea" spellcheck="false"># Custom script scratchpad
+a = 10
+b = 20
+c = a + b
+print("The sum is:")
+print(c)</textarea>
+
+              <div class="output-panel">
+                <h4 style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 6px;"><i class="fa-solid fa-terminal"></i> Console Output</h4>
+                <p id="compiler-console-output" style="color: #8b949e; line-height: 1.4; white-space: pre-wrap;">Ready to compile...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 9. APTITUDE ASSESSMENT ==================== -->
+        <section id="tab-aptitude-gen" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-graduation-cap"></i> Aptitude Exam Controller</div>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+                Take a complete mock exam spanning 10 questions, or run single-concept practice questions. Each correct question earns 10 points.
+              </p>
+              
+              <div class="mb-20" id="aptitude-config-panel">
+                <div class="mb-10">
+                  <label class="form-label">Exam Mode</label>
+                  <select id="aptitude-test-mode" class="form-input" style="padding: 12px 14px;">
+                    <option value="test" selected>Full Aptitude Mock Exam (10 Questions)</option>
+                    <option value="practice">Single Question Practice</option>
+                  </select>
+                </div>
+
+                <div class="mb-10" id="aptitude-difficulty-container" style="display: none;">
+                  <label class="form-label">Difficulty Level</label>
+                  <select id="aptitude-difficulty" class="form-input" style="padding: 12px 14px;">
+                    <option value="Easy">Easy Level</option>
+                    <option value="Medium" selected>Medium Level</option>
+                    <option value="Hard">Hard Level</option>
+                  </select>
+                </div>
+
+                <div class="mb-10" id="aptitude-category-container" style="display: none;">
+                  <label class="form-label">Question Category</label>
+                  <select id="aptitude-category" class="form-input" style="padding: 12px 14px;">
+                    <option value="Quantitative" selected>Quantitative Analysis</option>
+                    <option value="Logical">Logical Reasoning</option>
+                    <option value="Verbal">Verbal Ability</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="aptitude-score-panel" style="display: none; background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                <div class="d-flex justify-between align-center mb-10">
+                  <span style="color: var(--text-secondary); font-size: 0.85rem;">Progress</span>
+                  <span id="aptitude-progress-text" style="font-weight: 600; color: white;">Question 1 of 10</span>
+                </div>
+                <div class="d-flex justify-between align-center mb-10">
+                  <span style="color: var(--text-secondary); font-size: 0.85rem;">Total Points</span>
+                  <span id="aptitude-points-text" style="font-weight: 600; color: var(--accent-cyan);">0 / 100 Pts</span>
+                </div>
+                <div class="d-flex justify-between align-center">
+                  <span style="color: var(--text-secondary); font-size: 0.85rem;">Total Marks</span>
+                  <span id="aptitude-marks-text" style="font-weight: 600; color: var(--success);">0 / 10 Marks</span>
+                </div>
+              </div>
+
+              <button class="btn" id="generate-aptitude-btn">Start Mock Exam <i class="fa-solid fa-play"></i></button>
+            </div>
+
+            <div class="glass-card" id="aptitude-question-card" style="opacity: 0.6;">
+              <div class="card-title d-flex justify-between align-center">
+                <span><i class="fa-solid fa-circle-question"></i> Assessment Card</span>
+                <span class="badge badge-warning" id="aptitude-level-badge">Exam Mode</span>
+              </div>
+
+              <div id="aptitude-question-body">
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                  <p id="aptitude-question-text" style="color: white; font-size: 1.05rem; line-height: 1.5; font-weight: 500;">
+                    Click "Start Mock Exam" to generate your first question.
+                  </p>
+                </div>
+
+                <!-- Options -->
+                <div class="quiz-options" id="aptitude-options-container">
+                  <!-- Buttons will map answers -->
+                </div>
+
+                <div id="aptitude-feedback" class="mt-20" style="display: none; padding: 12px; border-radius: 10px; font-size: 0.9rem;">
+                  <!-- Feedbacks -->
+                </div>
+
+                <button class="btn btn-secondary mt-20" id="aptitude-next-btn" style="display: none;">Next Question <i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+
+              <div id="aptitude-result-body" style="display: none; text-align: center; padding: 20px 0;">
+                <i class="fa-solid fa-circle-check text-accent" style="font-size: 3.5rem; margin-bottom: 16px;"></i>
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 12px;">Mock Exam Completed!</h3>
+                <div style="background: rgba(0, 242, 254, 0.05); border: 1px solid var(--card-border-hover); border-radius: 12px; padding: 20px; max-width: 280px; margin: 0 auto 24px auto;">
+                  <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 6px;">Final Mark Score</div>
+                  <h2 style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: white;" id="aptitude-final-marks">0 / 10</h2>
+                  <div style="font-size: 0.85rem; color: var(--accent-cyan); font-weight: 600; margin-top: 6px;" id="aptitude-final-points">0 / 100 Points</div>
+                </div>
+                <button class="btn" id="aptitude-restart-btn" style="max-width: 200px; margin: 0 auto;">Retake Exam</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 10. PERFORMANCE ANALYTICS ==================== -->
+        <section id="tab-analytics-dashboard" class="content-pane">
+          <div class="dashboard-grid">
+            <div class="glass-card" style="grid-column: span 2;">
+              <div class="card-title"><i class="fa-solid fa-chart-column"></i> Performance Metrics Trend</div>
+              <div style="height: 320px; position: relative;">
+                <canvas id="performance-chart-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="card-title"><i class="fa-solid fa-bullseye"></i> Goal Targets</div>
+                <div class="analysis-details">
+                  <li>
+                    <span>Aptitude Threshold</span>
+                    <span style="font-weight: 600; color: white;">85%</span>
+                  </li>
+                  <li>
+                    <span>Coding Accuracy</span>
+                    <span style="font-weight: 600; color: white;">90%</span>
+                  </li>
+                  <li>
+                    <span>Interview Rating</span>
+                    <span style="font-weight: 600; color: white;">8.5 / 10</span>
+                  </li>
+                </div>
+              </div>
+
+              <div style="background: rgba(0, 242, 254, 0.05); border: 1px solid var(--card-border-hover); border-radius: 12px; padding: 16px; margin-top: 20px; text-align: center;">
+                <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--accent-cyan); display: block; margin-bottom: 4px;">Placement Probability</span>
+                <h3 style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: white;" id="analytics-probability-text">82%</h3>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;">Top tiers companies eligible based on records</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 11. COMPANY PREPARATION ==================== -->
+        <section id="tab-company-prep" class="content-pane">
+          <div class="glass-card mb-20">
+            <div class="card-title"><i class="fa-solid fa-landmark"></i> Choose Target Entity</div>
+            <div class="form-grid-2">
+              <div>
+                <label class="form-label">Select Company</label>
+                <select id="company-prep-selector" class="form-input" style="padding: 12px 14px;">
+                  <option value="TCS">Tata Consultancy Services (TCS)</option>
+                  <option value="Infosys">Infosys Corporation</option>
+                  <option value="Zoho" selected>Zoho Corporation</option>
+                  <option value="Google">Google LLC</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <button class="btn" id="load-prep-btn">Load Preparation Resources <i class="fa-solid fa-book-open"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid" id="prep-results-grid" style="display: none;">
+            <div class="glass-card">
+              <div class="card-title" style="color: #ff4b2b;"><i class="fa-solid fa-circle-question"></i> Previous Questions</div>
+              <ul id="prep-questions-list" style="list-style: square; padding-left: 20px; font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary);">
+                <!-- Dynamic questions -->
+              </ul>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-title" style="color: var(--accent-cyan);"><i class="fa-solid fa-list-numeric"></i> Aptitude Patterns</div>
+              <p id="prep-aptitude-pattern" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);">
+                Loading patterns...
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-title" style="color: var(--success);"><i class="fa-solid fa-lightbulb"></i> Critical Interview Tips</div>
+              <p id="prep-tips-text" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);">
+                Loading tips...
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 12. PROJECT RECOMMENDATION ==================== -->
+        <section id="tab-project-recommendation" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-sliders"></i> Skill & Interest Filter</div>
+              
+              <div class="mb-20">
+                <label class="form-label">Academic Division</label>
+                <select id="project-dept" class="form-input" style="padding: 12px 14px;">
+                  <option value="CSE" selected>Computer Science Engineering</option>
+                  <option value="IT">Information Technology</option>
+                  <option value="ECE">Electronics Communication</option>
+                </select>
+              </div>
+
+              <div class="mb-20">
+                <label class="form-label">Core Technical Skill Set</label>
+                <input type="text" id="project-skills" class="form-input" placeholder="e.g. React, Python, Java" value="React, Node.js" style="padding: 12px 14px;">
+              </div>
+
+              <div class="mb-20">
+                <label class="form-label">Target Difficulty</label>
+                <select id="project-difficulty" class="form-input" style="padding: 12px 14px;">
+                  <option value="Beginner">Beginner (1-2 Weeks)</option>
+                  <option value="Intermediate" selected>Intermediate (3-4 Weeks)</option>
+                  <option value="Advanced">Advanced Architecture (1-2 Months)</option>
+                </select>
+              </div>
+
+              <button class="btn" id="find-projects-btn">Suggest Portfolio Projects <i class="fa-solid fa-lightbulb"></i></button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column;">
+              <div class="card-title"><i class="fa-solid fa-rocket"></i> Recommended Portfolios</div>
+              <div id="projects-recommendation-list" style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px;">
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Select parameters and submit to find suitable capstones.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 13. PROFILE ANALYZER ==================== -->
+        <section id="tab-profile-analyzer" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-link"></i> Connect Social APIs</div>
+              
+              <div class="mb-20">
+                <label class="form-label">GitHub Username Handle</label>
+                <div class="input-wrapper">
+                  <input type="text" id="github-handle" class="form-input" value="pirveenss" placeholder="github username" style="padding-left: 40px;">
+                  <i class="fa-brands fa-github input-icon"></i>
+                </div>
+              </div>
+
+              <div class="mb-20">
+                <label class="form-label">LinkedIn Profile URL</label>
+                <div class="input-wrapper">
+                  <input type="text" id="linkedin-handle" class="form-input" value="linkedin.com/in/pirveen-ss" placeholder="linkedin handle" style="padding-left: 40px;">
+                  <i class="fa-brands fa-linkedin input-icon"></i>
+                </div>
+              </div>
+
+              <button class="btn mt-10" id="analyze-profiles-btn">Run Profiles Analyzer <i class="fa-solid fa-crosshairs"></i></button>
+            </div>
+
+            <div class="glass-card" id="profiles-results-card" style="opacity: 0.6;">
+              <div class="card-title"><i class="fa-solid fa-square-poll-vertical"></i> Integration Report</div>
+              
+              <div class="score-display">
+                <div class="score-circle" id="profile-score-circle">
+                  <span class="score-value" id="profile-score-value">85</span>
+                </div>
+                <div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: white;">Overall Developer Brand</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem;" id="profile-standing">Top 15% Developer ranking</p>
+                </div>
+              </div>
+
+              <div class="mb-20">
+                <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-brands fa-github"></i> GitHub Improvement Checklist:</h4>
+                <ul style="list-style: square; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>Add README.md file to your active repositories.</li>
+                  <li>Sustain active commit logs over standard timelines.</li>
+                  <li>Include specific description tagging for repository listings.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 style="color: var(--accent-purple); font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-brands fa-linkedin"></i> LinkedIn Optimization suggestions:</h4>
+                <ul style="list-style: square; padding-left: 20px; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary);">
+                  <li>Incorporate technical project descriptions matching your resume.</li>
+                  <li>Get endorsements for key technical skills (React, node, API).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 14. PLACEMENT PREDICTION ==================== -->
+        <section id="tab-placement-prediction" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-sliders"></i> Model Features & Input Nodes</div>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+                Adjust your parameters below to run the real-time Logistic Regression classifier simulation model.
+              </p>
+
+              <div class="mb-20">
+                <div class="d-flex justify-between align-center mb-10">
+                  <label class="form-label" style="margin-bottom:0;">Cumulative GPA (CGPA)</label>
+                  <span id="slider-cgpa-val" style="font-weight: 600; color: white;">8.2</span>
+                </div>
+                <input type="range" id="slider-cgpa" min="5.0" max="10.0" step="0.1" value="8.2" style="width: 100%; accent-color: var(--accent-cyan);">
+              </div>
+
+              <div class="mb-20">
+                <div class="d-flex justify-between align-center mb-10">
+                  <label class="form-label" style="margin-bottom:0;">Aptitude Score (%)</label>
+                  <span id="slider-apt-val" style="font-weight: 600; color: white;">75%</span>
+                </div>
+                <input type="range" id="slider-apt" min="30" max="100" step="1" value="75" style="width: 100%; accent-color: var(--accent-cyan);">
+              </div>
+
+              <div class="mb-20">
+                <div class="d-flex justify-between align-center mb-10">
+                  <label class="form-label" style="margin-bottom:0;">Coding Challenge Grade (%)</label>
+                  <span id="slider-code-val" style="font-weight: 600; color: white;">80%</span>
+                </div>
+                <input type="range" id="slider-code" min="20" max="100" step="1" value="80" style="width: 100%; accent-color: var(--accent-cyan);">
+              </div>
+
+              <div class="mb-20">
+                <div class="d-flex justify-between align-center mb-10">
+                  <label class="form-label" style="margin-bottom:0;">Communication Rating (1-10)</label>
+                  <span id="slider-comm-val" style="font-weight: 600; color: white;">7.5</span>
+                </div>
+                <input type="range" id="slider-comm" min="1.0" max="10.0" step="0.1" value="7.5" style="width: 100%; accent-color: var(--accent-cyan);">
+              </div>
+
+              <div class="mb-20">
+                <div class="d-flex justify-between align-center mb-10">
+                  <label class="form-label" style="margin-bottom:0;">Resume ATS Score (%)</label>
+                  <span id="slider-resume-val" style="font-weight: 600; color: white;">72%</span>
+                </div>
+                <input type="range" id="slider-resume" min="30" max="100" step="1" value="72" style="width: 100%; accent-color: var(--accent-cyan);">
+              </div>
+            </div>
+
+            <!-- Prediction output -->
+            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+              <span style="color: var(--text-secondary); text-transform: uppercase; font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;">Model Output</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: white; margin-bottom: 20px;">Placement Probability</h3>
+              
+              <div class="score-circle" id="prediction-score-circle" style="width: 180px; height: 180px; margin-bottom: 24px;">
+                <span class="score-value" id="prediction-score-value" style="font-size: 3rem;">87%</span>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; width: 100%;">
+                <h4 style="color: var(--success); font-size: 0.95rem; margin-bottom: 6px;"><i class="fa-solid fa-circle-check"></i> Highly Favorable</h4>
+                <p style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4;">
+                  This student matches standard thresholds for Top Product & Tier-1 Service entities. Keep enhancing communications logs to sustain levels.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 6. JOB RECOMMENDATION ENGINE ==================== -->
+        <section id="tab-job-recommendation" class="content-pane">
+          <div class="glass-card mb-20">
+            <h3 class="card-title"><i class="fa-solid fa-briefcase"></i> Tailored Opportunities for Pirveen S S</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">Based on your skills (React, Node.js, Python), CGPA (8.2), and Mock Interview records.</p>
+          </div>
+
+          <div class="dashboard-grid" id="jobs-container">
+            <!-- Dynamic jobs mapped -->
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 7. PLACEMENT ELIGIBILITY CHECKER ==================== -->
+        <section id="tab-eligibility-checker" class="content-pane">
+          <div class="resume-analyzer-layout">
+            <div class="glass-card">
+              <div class="card-title"><i class="fa-solid fa-clipboard-question"></i> Academic Standing Forms</div>
+              
+              <div class="form-grid-2">
+                <div>
+                  <label class="form-label">CGPA Score</label>
+                  <input type="number" id="elig-cgpa" class="form-input" min="1.0" max="10.0" step="0.1" value="8.2" style="padding: 10px 14px;">
+                </div>
+                <div>
+                  <label class="form-label">Standing Arrears</label>
+                  <input type="number" id="elig-arrears" class="form-input" min="0" max="10" value="0" style="padding: 10px 14px;">
+                </div>
+              </div>
+
+              <div class="mb-20">
+                <label class="form-label">Branch Department</label>
+                <select id="elig-dept" class="form-input" style="padding: 12px 14px;">
+                  <option value="CSE" selected>Computer Science (CSE)</option>
+                  <option value="IT">Information Technology (IT)</option>
+                  <option value="ECE">Electronics (ECE)</option>
+                  <option value="Civil">Civil Engineering</option>
+                </select>
+              </div>
+
+              <button class="btn" id="check-eligibility-btn">Check Placement Eligibility</button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column;">
+              <div class="card-title"><i class="fa-solid fa-building-circle-check"></i> Eligibility Ledger</div>
+              <div id="eligibility-results-list" style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px;">
+                <!-- Output lists -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: 15. CAREER MENTOR CHATBOT ==================== -->
+        <section id="tab-career-chatbot" class="content-pane">
+          <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+            <div class="card-title d-flex justify-between align-center">
+              <span><i class="fa-solid fa-robot"></i> Career Mentor Copilot</span>
+              <span class="badge badge-success">Online AI</span>
+            </div>
+
+            <div class="chat-container">
+              <div class="chat-history" id="chat-history-box">
+                <div class="chat-bubble bot">
+                  Hello! I am your AI Career Mentor. I can assist you with:
+                  <ul style="list-style: square; padding-left: 20px; margin-top: 8px;">
+                    <li>Choosing the right engineering domain.</li>
+                    <li>Internship strategies & interview guides.</li>
+                    <li>Structuring a custom learning roadmap.</li>
+                    <li>Zoho, TCS, or Google specific round expectations.</li>
+                  </ul>
+                  What's on your mind today?
+                </div>
+              </div>
+
+              <!-- Quick query prompts -->
+              <div style="display: flex; gap: 8px; padding: 12px; background: rgba(0,0,0,0.1); border-top: 1px solid var(--card-border); overflow-x: auto;">
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickChat('Which domain should I choose?')" style="padding: 6px 12px; font-size: 0.8rem; white-space: nowrap;">Domain Choice?</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickChat('How can I get internship?')" style="padding: 6px 12px; font-size: 0.8rem; white-space: nowrap;">Get Internship?</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickChat('Best roadmap for Full Stack?')" style="padding: 6px 12px; font-size: 0.8rem; white-space: nowrap;">Full Stack Path?</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickChat('How to crack Zoho?')" style="padding: 6px 12px; font-size: 0.8rem; white-space: nowrap;">Crack Zoho?</button>
+              </div>
+
+              <div class="chat-input-area">
+                <input type="text" id="chat-user-input" placeholder="Type your query here...">
+                <button class="btn" id="send-chat-btn" style="width: auto; padding: 10px 20px;"><i class="fa-solid fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Local App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
